@@ -9,22 +9,25 @@
 | ホストゾーン `blog.kurod.net` | ✅ デプロイ済 | `BlogDnsStack` / Zone `Z0422369JYXU2F1D1NI0` / admin-TechBlog us-east-1 |
 | NS 委任 (`kurod.net` → `blog.kurod.net`) | ✅ 済 | admin-Root のゾーンに NS 追加。8.8.8.8 で確認 |
 | CDK bootstrap (admin-TechBlog us-east-1) | ✅ 済 | |
-| Nuxt アプリ | 🟡 実装済・未検証 | バンドルは成功。microCMS 未接続のため generate は未完走 |
-| GitHub リポジトリ `kurod-57/blog` | 🟡 private / 初回 push 済 | |
+| Nuxt アプリ | ✅ 公開中 | https://blog.kurod.net 一覧・記事・404 を確認 (microCMS ブログテンプレートのサンプル記事) |
+| GitHub Actions デプロイ | ✅ 成功 (workflow_dispatch) | OIDC は immutable subject 形式で照合 |
+| GitHub リポジトリ `kurod-57/blog` | 🟡 private | |
 | `BlogSiteStack` (ACM/S3/CloudFront/OIDC) | ✅ デプロイ済 (2026-12-07) | Distribution `E1IPIGZGBZNX14`。HTTPS 応答あり (バケット空のため 403) |
-| GitHub Secrets / Variables | ⬜ 未設定 | |
-| microCMS API・Webhook | ⬜ 未確認 | |
+| GitHub Secrets / Variables | ✅ 設定済 | |
+| microCMS API | ✅ ブログテンプレート (`blogs` / `categories`) | |
+| microCMS Webhook | ⬜ 未設定 | |
 | public 化 | ⬜ | 初回デプロイ確認後 |
 
 ## 残タスク
 
 - [x] 初回コミット & push (Claude)
 - [x] `BlogSiteStack` デプロイ (Claude)
-- [ ] Variables `AWS_ROLE_ARN` / `S3_BUCKET` / `CF_DISTRIBUTION_ID` を登録 (Claude または ユーザー: gh 未ログインのため Web UI)
-- [ ] microCMS の `blogs` API スキーマを確認・コードと合わせる (ユーザー → Claude)
-- [ ] Secrets `MICROCMS_SERVICE_DOMAIN` / `MICROCMS_API_KEY` を登録 (ユーザー)
+- [x] Variables `AWS_ROLE_ARN` / `S3_BUCKET` / `CF_DISTRIBUTION_ID` を登録 (Claude)
+- [x] microCMS の `blogs` API スキーマを確認・コードと合わせる (ブログテンプレートで一致)
+- [x] Secrets `MICROCMS_SERVICE_DOMAIN` / `MICROCMS_API_KEY` を登録 (ユーザー)
 - [ ] microCMS Webhook (GitHub Actions 連携, イベント名 `microcms-publish`) を設定 (ユーザー)
-- [ ] 初回デプロイ確認・https://blog.kurod.net 表示確認 (Claude)
+- [ ] Webhook 経由のデプロイ確認 (Claude)
+- [x] 初回デプロイ確認・https://blog.kurod.net 表示確認 (Claude)
 - [ ] リポジトリを public に変更 (ユーザー判断のうえ)
 
 ## 将来
