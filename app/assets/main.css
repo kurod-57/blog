@@ -37,7 +37,11 @@ img { max-width: 100%; height: auto; }
 .layout { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .site-header { padding: 24px 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
 .site-title { font-weight: 700; font-size: 1.25rem; color: var(--fg); text-decoration: none; }
-.site-footer { padding: 32px 0; color: var(--muted); border-top: 1px solid var(--border); margin-top: 48px; }
+.site-footer {
+  padding: 32px 0; color: var(--muted); border-top: 1px solid var(--border); margin-top: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-link { color: var(--muted); font-size: 0.85rem; }
 
 .layout-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: start; }
 .layout-main { min-width: 0; }

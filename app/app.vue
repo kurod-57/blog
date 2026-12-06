@@ -15,6 +15,7 @@ const config = useRuntimeConfig();
     </div>
     <footer class="site-footer">
       <small>&copy; {{ new Date().getFullYear() }} kurod</small>
+      <a href="/feed.xml" class="footer-link">RSS</a>
     </footer>
   </div>
 </template>

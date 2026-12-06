@@ -1,6 +1,8 @@
 import { createClient } from 'microcms-js-sdk';
 
 const siteUrl = 'https://blog.kurod.net';
+const siteName = 'kurodの技術メモ';
+const siteDescription = 'kurod の技術メモ。設計、AI、クラウドなど。';
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
@@ -11,7 +13,8 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/'],
+      // feed.xml / sitemap.xml は server/routes のサーバールート。ページからリンクされないので明示する
+      routes: ['/', '/feed.xml', '/sitemap.xml'],
       failOnError: true,
     },
     hooks: {
@@ -36,17 +39,22 @@ export default defineNuxtConfig({
     microcmsApiKey: process.env.MICROCMS_API_KEY ?? '',
     public: {
       siteUrl,
-      siteName: 'blog.kurod.net',
+      siteName,
+      siteDescription,
     },
   },
 
   app: {
     head: {
       htmlAttrs: { lang: 'ja' },
-      title: 'blog.kurod.net',
+      title: siteName,
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: '個人ブログ' },
+        { name: 'description', content: siteDescription },
+        { property: 'og:site_name', content: siteName },
+      ],
+      link: [
+        { rel: 'alternate', type: 'application/rss+xml', title: siteName, href: `${siteUrl}/feed.xml` },
       ],
     },
   },

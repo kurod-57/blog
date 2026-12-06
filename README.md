@@ -1,6 +1,6 @@
-# blog.kurod.net
+# kurodの技術メモ (blog.kurod.net)
 
-個人ブログ。Jamstack 構成。
+個人の技術ブログ。Jamstack 構成。
 
 - フロント: Nuxt 4 (`nuxt generate` で完全静的出力)
 - コンテンツ: microCMS (`blogs` API)
@@ -43,6 +43,11 @@ npm run typecheck        # vue-tsc
 | `/posts/{id}` | 記事詳細 |
 | `/categories/{categoryId}` | カテゴリ別一覧 |
 | `/archives/{YYYY-MM}` | 公開月別一覧 (JST) |
+| `/feed.xml` | RSS 2.0 (最新 20 件)。`server/routes/feed.xml.ts` |
+| `/sitemap.xml` | トップ・記事・カテゴリ・月別。`server/routes/sitemap.xml.ts` |
+| `/robots.txt` | `public/robots.txt` (sitemap を指す) |
+
+サイト名・説明・URL は `nuxt.config.ts` の `siteName` / `siteDescription` / `siteUrl`。
 
 サイドバー (全ページ): カテゴリ別件数、年→月のアーカイブ件数。絞り込みはすべてビルド時に静的ページとして生成 (サイドバーのリンクをクローラが辿る)。
 
