@@ -11,7 +11,7 @@
 | CDK bootstrap (admin-TechBlog us-east-1) | ✅ 済 | |
 | Nuxt アプリ | ✅ 公開中 | https://blog.kurod.net 一覧・記事・404 を確認 (microCMS ブログテンプレートのサンプル記事) |
 | GitHub Actions デプロイ | ✅ 成功 (workflow_dispatch) | OIDC は immutable subject 形式で照合 |
-| GitHub リポジトリ `kurod-57/blog` | 🟡 private | |
+| GitHub リポジトリ `kurod-57/blog` | ✅ public (2026-12-07) | 切替前に履歴の秘密情報スキャン済 |
 | `BlogSiteStack` (ACM/S3/CloudFront/OIDC) | ✅ デプロイ済 (2026-12-07) | Distribution `E1IPIGZGBZNX14`。HTTPS 応答あり (バケット空のため 403) |
 | GitHub Secrets / Variables | ✅ 設定済 | |
 | microCMS API | ✅ ブログテンプレート (`blogs` / `categories`) | |
@@ -28,7 +28,7 @@
 - [ ] microCMS Webhook (GitHub Actions 連携, イベント名 `microcms-publish`) を設定 (ユーザー)
 - [ ] Webhook 経由のデプロイ確認 (Claude)
 - [x] 初回デプロイ確認・https://blog.kurod.net 表示確認 (Claude)
-- [ ] リポジトリを public に変更 (ユーザー判断のうえ)
+- [x] リポジトリを public に変更 (ユーザー判断)
 
 ## 将来
 
