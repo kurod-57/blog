@@ -46,6 +46,10 @@ npm run typecheck        # vue-tsc
 | `/feed.xml` | RSS 2.0 (最新 20 件)。`server/routes/feed.xml.ts` |
 | `/sitemap.xml` | トップ・記事・カテゴリ・月別。`server/routes/sitemap.xml.ts` |
 | `/robots.txt` | `public/robots.txt` (sitemap を指す) |
+| `/ogp/default.png` | トップ・一覧ページの OGP 画像 |
+| `/ogp/{id}.png` | アイキャッチの無い記事の OGP 画像 (アイキャッチありは画像を 1200x630 に切り抜いて使用) |
+
+OGP 画像は `npm run generate` の最後に `scripts/og-images.mjs` が生成する (satori + resvg、フォントは Noto Sans JP / OFL)。
 
 サイト名・説明・URL は `nuxt.config.ts` の `siteName` / `siteDescription` / `siteUrl`。
 
