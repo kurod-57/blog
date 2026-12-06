@@ -6,6 +6,7 @@ const app = new cdk.App();
 
 const domainName: string = app.node.getContext('domainName');
 const githubRepo: string = app.node.tryGetContext('githubRepo') ?? '';
+const githubSubPrefix: string = app.node.tryGetContext('githubSubPrefix') ?? '';
 
 // Route 53 はグローバル、ACM(CloudFront用)は us-east-1 必須のため、
 // スタック間参照をシンプルにするため両方 us-east-1 に置く。
@@ -16,11 +17,13 @@ const dns = new DnsStack(app, 'BlogDnsStack', { env, domainName });
 
 // githubRepo (owner/name) が決まるまで SiteStack は作らない
 if (githubRepo) {
+  if (!githubSubPrefix) throw new Error('context githubSubPrefix が未設定です');
   new SiteStack(app, 'BlogSiteStack', {
     env,
     domainName,
     hostedZone: dns.hostedZone,
     githubRepo,
+    githubSubPrefix,
   });
 }
 

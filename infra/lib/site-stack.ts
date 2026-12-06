@@ -11,8 +11,14 @@ import { Construct } from 'constructs';
 export interface SiteStackProps extends cdk.StackProps {
   domainName: string;
   hostedZone: route53.IHostedZone;
-  /** GitHub リポジトリ "owner/name" */
+  /** GitHub リポジトリ "owner/name" (説明用) */
   githubRepo: string;
+  /**
+   * GitHub OIDC トークンの sub の接頭辞。
+   * immutable subject 有効時は "repo:<owner>@<ownerId>/<repo>@<repoId>"。
+   * `gh api repos/<owner>/<repo>/actions/oidc/customization/sub` の sub_claim_prefix で確認できる。
+   */
+  githubSubPrefix: string;
 }
 
 /**
@@ -23,7 +29,7 @@ export class SiteStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: SiteStackProps) {
     super(scope, id, props);
 
-    const { domainName, hostedZone, githubRepo } = props;
+    const { domainName, hostedZone, githubRepo, githubSubPrefix } = props;
 
     // ---------- S3 (非公開) ----------
     const bucket = new s3.Bucket(this, 'SiteBucket', {
@@ -99,10 +105,8 @@ function handler(event) {
       assumedBy: new iam.WebIdentityPrincipal(oidc.attrArn, {
         StringEquals: {
           'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-        },
-        StringLike: {
           // main ブランチ と repository_dispatch (default branch で実行) のみ
-          'token.actions.githubusercontent.com:sub': `repo:${githubRepo}:ref:refs/heads/main`,
+          'token.actions.githubusercontent.com:sub': `${githubSubPrefix}:ref:refs/heads/main`,
         },
       }),
     });

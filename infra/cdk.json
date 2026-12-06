@@ -3,6 +3,7 @@
   "context": {
     "domainName": "blog.kurod.net",
     "githubRepo": "kurod-57/blog",
+    "githubSubPrefix": "repo:kurod-57@91311735/blog@1485891426",
     "@aws-cdk/aws-iam:minimizePolicies": true,
     "@aws-cdk/core:checkSecretUsage": true,
     "@aws-cdk/aws-s3:createDefaultLoggingPolicy": true,

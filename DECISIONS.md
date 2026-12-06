@@ -12,6 +12,7 @@
 | 2026-11-29 | S3 非公開 + CloudFront OAC | バケット直アクセスを防ぐ。存在しないキーは 403 になるので 403/404 → `/404.html` |
 | 2026-11-29 | CloudFront Function で `/foo` → `/foo/index.html` | Nuxt generate はディレクトリ + index.html で出力するため |
 | 2026-11-29 | GitHub → AWS は OIDC。ロールは `main` ブランチのみ信頼 | アクセスキーを置かない。`repository_dispatch` も default branch で実行され sub は `ref:refs/heads/main` |
+| 2026-12-07 | OIDC の sub は immutable subject 形式 (`repo:kurod-57@91311735/blog@1485891426:ref:refs/heads/main`) を StringEquals で照合 | リポジトリで immutable subject が有効。旧形式 `repo:owner/name:...` では AssumeRole が拒否された。ID 入りなのでリポジトリ名の再利用によるなりすましも防げる |
 | 2026-11-29 | Actions の job に `environment` を付けない | 付けると OIDC の sub が `environment:<name>` に変わり信頼条件と合わない |
 | 2026-11-29 | 全記事 ID を `prerender:routes` フックで取得 | リンク巡回だけに頼ると一覧に出ない記事が漏れる |
 | 2026-11-29 | microCMS の API キーはビルド時のみ (runtimeConfig の private) | クライアントバンドルに含めない |
