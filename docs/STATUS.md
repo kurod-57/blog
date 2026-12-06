@@ -15,7 +15,8 @@
 | `BlogSiteStack` (ACM/S3/CloudFront/OIDC) | ✅ デプロイ済 (2026-12-07) | Distribution `E1IPIGZGBZNX14`。HTTPS 応答あり (バケット空のため 403) |
 | GitHub Secrets / Variables | ✅ 設定済 | |
 | microCMS API | ✅ ブログテンプレート (`blogs` / `categories`) | |
-| microCMS Webhook | ⬜ 未設定 | |
+| microCMS Webhook | ✅ 動作確認済 (2026-12-07) | 記事公開 → repository_dispatch → デプロイ成功。4 記事公開中 |
+| 記事本文 | 🟡 | Markdown を貼った記事は見出し・リストが段落のまま。リッチエディタで書き直す (ユーザー) |
 | public 化 | ⬜ | 初回デプロイ確認後 |
 
 ## 残タスク
@@ -25,8 +26,11 @@
 - [x] Variables `AWS_ROLE_ARN` / `S3_BUCKET` / `CF_DISTRIBUTION_ID` を登録 (Claude)
 - [x] microCMS の `blogs` API スキーマを確認・コードと合わせる (ブログテンプレートで一致)
 - [x] Secrets `MICROCMS_SERVICE_DOMAIN` / `MICROCMS_API_KEY` を登録 (ユーザー)
-- [ ] microCMS Webhook (GitHub Actions 連携, イベント名 `microcms-publish`) を設定 (ユーザー)
-- [ ] Webhook 経由のデプロイ確認 (Claude)
+- [x] microCMS Webhook (GitHub Actions 連携, イベント名 `microcms-publish`) を設定 (ユーザー)
+- [x] Webhook 経由のデプロイ確認 (Claude)
+- [ ] `categories` API にも同じ Webhook を設定 (ユーザー)
+- [ ] Markdown を貼った記事をリッチエディタで書き直す (ユーザー)
+- [ ] 過去の Actions 実行ログ (アカウント ID 入り 4 件) を削除するか判断 (ユーザー)
 - [x] 初回デプロイ確認・https://blog.kurod.net 表示確認 (Claude)
 - [x] リポジトリを public に変更 (ユーザー判断)
 
