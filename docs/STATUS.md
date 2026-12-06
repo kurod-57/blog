@@ -10,16 +10,16 @@
 | NS 委任 (`kurod.net` → `blog.kurod.net`) | ✅ 済 | admin-Root のゾーンに NS 追加。8.8.8.8 で確認 |
 | CDK bootstrap (admin-TechBlog us-east-1) | ✅ 済 | |
 | Nuxt アプリ | 🟡 実装済・未検証 | バンドルは成功。microCMS 未接続のため generate は未完走 |
-| GitHub リポジトリ `kurod-57/blog` | 🟡 private で作成済 | |
-| `BlogSiteStack` (ACM/S3/CloudFront/OIDC) | ⬜ 未デプロイ | |
+| GitHub リポジトリ `kurod-57/blog` | 🟡 private / 初回 push 済 | |
+| `BlogSiteStack` (ACM/S3/CloudFront/OIDC) | ✅ デプロイ済 (2026-12-07) | Distribution `E1IPIGZGBZNX14`。HTTPS 応答あり (バケット空のため 403) |
 | GitHub Secrets / Variables | ⬜ 未設定 | |
 | microCMS API・Webhook | ⬜ 未確認 | |
 | public 化 | ⬜ | 初回デプロイ確認後 |
 
 ## 残タスク
 
-- [ ] 初回コミット & push (Claude)
-- [ ] `BlogSiteStack` デプロイ (Claude)
+- [x] 初回コミット & push (Claude)
+- [x] `BlogSiteStack` デプロイ (Claude)
 - [ ] Variables `AWS_ROLE_ARN` / `S3_BUCKET` / `CF_DISTRIBUTION_ID` を登録 (Claude または ユーザー: gh 未ログインのため Web UI)
 - [ ] microCMS の `blogs` API スキーマを確認・コードと合わせる (ユーザー → Claude)
 - [ ] Secrets `MICROCMS_SERVICE_DOMAIN` / `MICROCMS_API_KEY` を登録 (ユーザー)
