@@ -30,7 +30,7 @@
 - [x] Webhook 経由のデプロイ確認 (Claude)
 - [ ] `categories` API にも同じ Webhook を設定 (ユーザー)
 - [ ] Markdown を貼った記事をリッチエディタで書き直す (ユーザー)
-- [ ] 過去の Actions 実行ログ (アカウント ID 入り 4 件) を削除するか判断 (ユーザー)
+- [x] 過去の Actions 実行ログ (アカウント ID 入り 4 件) を削除 (2026-12-07, ユーザー判断)
 - [x] 初回デプロイ確認・https://blog.kurod.net 表示確認 (Claude)
 - [x] リポジトリを public に変更 (ユーザー判断)
 
