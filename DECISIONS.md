@@ -33,4 +33,5 @@
 |---|---|---|
 | 2026-12-07 | `kurod-57/blog`。最初は private、最終的に public (ユーザー判断) | 初回デプロイ確認後に公開 |
 | 2026-12-07 | AWS アカウント ID をコードに書かない (`CDK_DEFAULT_ACCOUNT`) | public 化に備える |
+| 2026-12-07 | `AWS_ROLE_ARN` は Variable ではなく Secret (ユーザー判断) | public リポジトリの Actions ログに ARN (アカウント ID) が出るため。Secret はマスクされる |
 | 2026-12-07 | HTTPS + Git Credential Manager で push、コミット者は `kurod-57` / noreply (ユーザー判断) | LocalCloudFunding と同じ運用 |

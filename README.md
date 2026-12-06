@@ -51,7 +51,7 @@ npx cdk deploy --all --profile admin-TechBlog
 |---|---|---|
 | Secret | `MICROCMS_SERVICE_DOMAIN` | microCMS サービス ID |
 | Secret | `MICROCMS_API_KEY` | microCMS API キー (GET のみ) |
-| Variable | `AWS_ROLE_ARN` | `BlogSiteStack.DeployRoleArn` |
+| Secret | `AWS_ROLE_ARN` | `BlogSiteStack.DeployRoleArn` (アカウント ID をログでマスクするため Secret) |
 | Variable | `S3_BUCKET` | `BlogSiteStack.BucketName` |
 | Variable | `CF_DISTRIBUTION_ID` | `BlogSiteStack.DistributionId` |
 
