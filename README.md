@@ -31,7 +31,20 @@ copy .env.example .env   # MICROCMS_SERVICE_DOMAIN / MICROCMS_API_KEY を記入
 npm install
 npm run dev              # http://localhost:3000
 npm run generate         # .output/public に静的出力
+npm run typecheck        # vue-tsc
+.\scripts\preview.ps1 -Generate   # generate して CloudFront と同じ挙動で http://localhost:4173 配信
 ```
+
+## ページ構成
+
+| URL | 内容 |
+|---|---|
+| `/` | 全記事 (カード) |
+| `/posts/{id}` | 記事詳細 |
+| `/categories/{categoryId}` | カテゴリ別一覧 |
+| `/archives/{YYYY-MM}` | 公開月別一覧 (JST) |
+
+サイドバー (全ページ): カテゴリ別件数、年→月のアーカイブ件数。絞り込みはすべてビルド時に静的ページとして生成 (サイドバーのリンクをクローラが辿る)。
 
 ## インフラ
 

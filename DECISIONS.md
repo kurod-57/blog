@@ -15,6 +15,10 @@
 | 2026-12-07 | OIDC の sub は immutable subject 形式 (`repo:kurod-57@91311735/blog@1485891426:ref:refs/heads/main`) を StringEquals で照合 | リポジトリで immutable subject が有効。旧形式 `repo:owner/name:...` では AssumeRole が拒否された。ID 入りなのでリポジトリ名の再利用によるなりすましも防げる |
 | 2026-11-29 | Actions の job に `environment` を付けない | 付けると OIDC の sub が `environment:<name>` に変わり信頼条件と合わない |
 | 2026-11-29 | 全記事 ID を `prerender:routes` フックで取得 | リンク巡回だけに頼ると一覧に出ない記事が漏れる |
+| 2026-12-07 | 記事一覧はカード表示、サイドバーにカテゴリ別・月別件数 (ユーザー判断) | |
+| 2026-12-07 | フィルタは JS ではなく静的ページ (`/categories/{id}`, `/archives/{YYYY-MM}`) | URL で共有・検索インデックス可能。静的ホスティングのまま。件数は全記事サマリから算出し API はビルド中 1 回 |
+| 2026-12-07 | 月の集計は JST | publishedAt は UTC。日本時間の月初・月末で月がずれないように |
+| 2026-12-07 | アイキャッチなしのカードはカテゴリ名 + カテゴリ ID から決めた色のグラデーション | タイトル頭文字だと「第」が並び見分けにくかった |
 | 2026-12-07 | 本文は microCMS のリッチエディタで書く。Markdown 変換は入れない (ユーザー判断) | Markdown を貼り付けた記事は段落のまま表示されたが、記事側をリッチエディタで書き直す方針に |
 | 2026-11-29 | microCMS の API キーはビルド時のみ (runtimeConfig の private) | クライアントバンドルに含めない |
 

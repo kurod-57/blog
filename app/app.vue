@@ -7,9 +7,12 @@ const config = useRuntimeConfig();
     <header class="site-header">
       <NuxtLink to="/" class="site-title">{{ config.public.siteName }}</NuxtLink>
     </header>
-    <main>
-      <NuxtPage />
-    </main>
+    <div class="layout-body">
+      <main class="layout-main">
+        <NuxtPage />
+      </main>
+      <AppSidebar />
+    </div>
     <footer class="site-footer">
       <small>&copy; {{ new Date().getFullYear() }} kurod</small>
     </footer>
