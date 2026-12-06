@@ -1,0 +1,16 @@
+node_modules
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+.env
+.env.*
+!.env.example
+*.log
+
+# CDK
+infra/cdk.out
+infra/cdk.context.json
+infra/outputs-*.json

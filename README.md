@@ -1,0 +1,64 @@
+# blog.kurod.net
+
+個人ブログ。Jamstack 構成。
+
+- フロント: Nuxt 4 (`nuxt generate` で完全静的出力)
+- コンテンツ: microCMS (`blogs` API)
+- 配信: AWS (S3 非公開 + CloudFront OAC + ACM + Route 53) / アカウント `admin-TechBlog`
+- CI/CD: GitHub Actions (microCMS Webhook → `repository_dispatch` → build → S3 sync → CloudFront invalidation)
+- IaC: AWS CDK (TypeScript) / `infra/`
+
+```
+microCMS (公開) ──Webhook──▶ GitHub Actions ──OIDC──▶ AWS
+                              npm run generate        S3 ◀── CloudFront ◀── blog.kurod.net
+```
+
+## ディレクトリ
+
+| パス | 内容 |
+|---|---|
+| `app/` | Nuxt アプリ (pages / utils / assets) |
+| `nuxt.config.ts` | 静的出力設定、全記事のプリレンダー |
+| `.github/workflows/deploy.yml` | ビルド & デプロイ |
+| `infra/` | CDK (`BlogDnsStack`, `BlogSiteStack`) |
+| `docs/STATUS.md` | 進捗・残タスク |
+| `DECISIONS.md` | 設計判断の記録 |
+
+## ローカル開発
+
+```powershell
+copy .env.example .env   # MICROCMS_SERVICE_DOMAIN / MICROCMS_API_KEY を記入
+npm install
+npm run dev              # http://localhost:3000
+npm run generate         # .output/public に静的出力
+```
+
+## インフラ
+
+```powershell
+cd infra
+npm install
+npx cdk diff   --profile admin-TechBlog
+npx cdk deploy --all --profile admin-TechBlog
+```
+
+`cdk.json` の context: `domainName` (= `blog.kurod.net`), `githubRepo` (= `kurod-57/blog`)。
+アカウント ID はコードに書かず、`--profile` から解決する。
+
+## GitHub 設定
+
+| 種類 | 名前 | 値 |
+|---|---|---|
+| Secret | `MICROCMS_SERVICE_DOMAIN` | microCMS サービス ID |
+| Secret | `MICROCMS_API_KEY` | microCMS API キー (GET のみ) |
+| Variable | `AWS_ROLE_ARN` | `BlogSiteStack.DeployRoleArn` |
+| Variable | `S3_BUCKET` | `BlogSiteStack.BucketName` |
+| Variable | `CF_DISTRIBUTION_ID` | `BlogSiteStack.DistributionId` |
+
+## microCMS Webhook
+
+API 設定 → Webhook → **GitHub Actions** を追加
+- リポジトリ: `kurod-57/blog`
+- トリガーイベント名: `microcms-publish`
+- GitHub トークン: `kurod-57/blog` のみ・Contents: Read and write の fine-grained PAT
+- 通知タイミング: 公開時・公開終了時・公開中コンテンツの更新時

@@ -1,0 +1,68 @@
+name: Build & Deploy
+
+on:
+  # microCMS の Webhook (GitHub Actions 連携) から。
+  # microCMS 側の「トリガーイベント名」を microcms-publish にする。
+  repository_dispatch:
+    types: [microcms-publish]
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'infra/**'
+      - '**.md'
+  workflow_dispatch:
+
+# 連続公開しても最後の 1 回だけ走らせる
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+permissions:
+  id-token: write # OIDC
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # 注意: environment を付けると OIDC の sub が
+    # repo:<owner>/<name>:environment:<env> に変わり、IAM ロールの信頼条件と合わなくなる
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate
+        run: npm run generate
+        env:
+          MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Upload to S3
+        run: |
+          # ハッシュ付きアセットは長期キャッシュ
+          aws s3 sync .output/public "s3://${S3_BUCKET}" \
+            --delete --exclude "*" --include "_nuxt/*" \
+            --cache-control "public, max-age=31536000, immutable"
+          # HTML / payload などは毎回検証
+          aws s3 sync .output/public "s3://${S3_BUCKET}" \
+            --delete --exclude "_nuxt/*" \
+            --cache-control "public, max-age=0, must-revalidate"
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" \
+            --paths "/*"
